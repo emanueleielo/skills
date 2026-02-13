@@ -1,61 +1,30 @@
-# Claude Code Skills
+# Skills
 
-A collection of skills for [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
+Custom skills for Claude Code, built for real work.
 
-## What are Skills?
+## reddit-explorer
 
-Skills are folders of instructions and resources that Claude loads dynamically to improve performance on specialized tasks. Each skill is a self-contained folder with a `SKILL.md` file that defines what the skill does and how to use it.
+Turn Claude into a Reddit research assistant. It hits Reddit's public JSON API with `curl` — no auth tokens, no API keys, no setup. Just ask and it digs.
 
-Learn more about the skill format in the [official spec](https://github.com/anthropics/skills/blob/main/spec/agent-skills-spec.md).
+What it does:
+- **Pain point discovery** — find what people complain about in any niche
+- **Pricing intel** — see what freelancers charge on r/forhire, r/slavelabour
+- **Competitor tracking** — monitor mentions of any product across Reddit
+- **Community analysis** — figure out which subreddits are worth launching in
+- **Sentiment scanning** — read the room on any topic
 
-## Available Skills
+Full API reference + 6 ready-to-use research recipes inside the [SKILL.md](./skills/reddit-explorer/SKILL.md).
 
-| Skill | Description |
-|-------|-------------|
-| [reddit-explorer](./skills/reddit-explorer/) | Reddit market research via curl. Explores subreddits, searches posts/comments, analyzes competitors, pricing, sentiment, and user pain points. No authentication required. |
+## Setup
 
-## Installation
+Drop the skill folder into your project:
 
-### Claude Code
-
-Add this repo as a skill source:
-
-```bash
-claude skill add --from github:emanueleielo/skills/skills/reddit-explorer
+```
+your-project/.claude/skills/reddit-explorer/SKILL.md
 ```
 
-Or manually copy `skills/reddit-explorer/SKILL.md` into your project's `.claude/skills/reddit-explorer/` directory.
-
-### Manual Setup
-
-1. Clone this repo or download the skill folder
-2. Copy it into your project:
-   ```
-   your-project/
-   └── .claude/
-       └── skills/
-           └── reddit-explorer/
-               └── SKILL.md
-   ```
-3. Claude Code will automatically detect and use the skill
-
-## Creating Your Own Skills
-
-A minimal skill is just a folder with a `SKILL.md` file:
-
-```yaml
----
-name: my-skill
-description: What this skill does and when to use it
----
-
-# My Skill
-
-Instructions for Claude go here...
-```
-
-See the [skill template](https://github.com/anthropics/skills/tree/main/template) for a complete starting point.
+Claude Code picks it up automatically.
 
 ## License
 
-Apache 2.0 - see [LICENSE](./LICENSE) for details.
+Apache 2.0
